@@ -29,11 +29,11 @@ function run(store) {
   return { byId, made, text };
 }
 
-test('ゲームへのリンク（短歌は /tanka/）と準備中', () => {
+test('ゲームへのリンク（短歌は /tanka/、ポーカーは /poker/）', () => {
   const { byId, made } = run({});
   assert.equal(byId.games.children.length, 2);
   const a = made.filter((e) => e.tagName === 'A');
-  assert.deepEqual(a.map((e) => e.href), ['/tanka/']);
+  assert.deepEqual(a.map((e) => e.href), ['/tanka/', '/poker/']);
 });
 
 test('短歌ゲームの名前とアイコンであいさつ', () => {
