@@ -1,0 +1,46 @@
+// home の検査: 外部参照なし・スクリプトが動き、ゲームへのリンクが出る
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+
+test('外部参照なし（オフラインで開ける）', () => {
+  assert.ok(!/\s(src|href)=["']?(https?:)?\/\//i.test(html), '外部 src/href がある');
+  assert.ok(!/@import|url\(\s*["']?https?:/i.test(html));
+  assert.equal(scripts.length, 2);
+});
+
+function run(store) {
+  const made = [];
+  const mk = (tag) => {
+    const e = { tagName: tag.toUpperCase(), className: '', textContent: '', href: '', children: [], html: '',
+      append(...c) { this.children.push(...c); }, insertAdjacentHTML(_, s) { this.html += s; } };
+    made.push(e); return e;
+  };
+  const byId = { hello: mk('div'), games: mk('div'), ver: mk('footer') };
+  const ctx = { window: {}, document: { createElement: mk, getElementById: (id) => byId[id] },
+    localStorage: { getItem: (k) => (k in store ? store[k] : null) } };
+  ctx.window = ctx; vm.createContext(ctx);
+  for (const s of scripts) vm.runInContext(s, ctx);
+  const text = (e) => (e.textContent || '') + e.children.map(text).join('');
+  return { byId, made, text };
+}
+
+test('ゲームへのリンク（短歌は /tanka/）と準備中', () => {
+  const { byId, made } = run({});
+  assert.equal(byId.games.children.length, 2);
+  const a = made.filter((e) => e.tagName === 'A');
+  assert.deepEqual(a.map((e) => e.href), ['/tanka/']);
+});
+
+test('短歌ゲームの名前とアイコンであいさつ', () => {
+  const { byId, text } = run({ 'tu.name': 'はは', 'tu.icon': 'camel' });
+  assert.match(text(byId.hello), /はは さん/);
+  assert.match(byId.hello.html, /^<svg/);
+  const none = run({});
+  assert.match(none.text(none.byId.hello), /選んでください/);
+  assert.equal(none.byId.hello.html, '');
+});
