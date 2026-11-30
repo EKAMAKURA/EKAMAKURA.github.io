@@ -67,10 +67,21 @@ footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 24p
   'use strict';
   const VERSION = 'home v1.0.0';
   // ゲーム一覧（追加するときはここに1行足す。path は同じサイト内の場所）
+  // ゲームの一覧は台帳（../ゲーム仕様書/games.json の「公開済み」）から build.cjs が埋め込む
   const GAMES = [
-    { path: '/tanka/', emoji: '📜', name: 'その行お前だっ短歌！', desc: '一行ずつ書きつないで、みんなで短歌' },
-    { path: '/poker/', emoji: '🃏', name: '家族ホールデム', desc: '2〜5人でテキサスホールデム（ブラインドが上がる勝ち抜き戦）' },
-  ];
+  {
+    "path": "/tanka/",
+    "emoji": "📜",
+    "name": "その行お前だっ短歌！",
+    "desc": "一行ずつ書きつないで、みんなで短歌"
+  },
+  {
+    "path": "/poker/",
+    "emoji": "🃏",
+    "name": "家族ホールデム",
+    "desc": "2〜5人でテキサスホールデム（ブラインドが上がる勝ち抜き戦）"
+  }
+];
   const ICONS = window.TU_ICONS || [];
   const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
