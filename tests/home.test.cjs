@@ -29,11 +29,17 @@ function run(store) {
   return { byId, made, text };
 }
 
-test('ゲームへのリンク（短歌は /tanka/、ポーカーは /poker/）', () => {
+// 期待する一覧は台帳（../ゲーム仕様書/games.json の公開済み）から
+const registry = require(path.join(__dirname, '..', '..', 'ゲーム仕様書', 'tools', 'registry.cjs'));
+const expected = registry.homeGames(registry.load()).map((g) => g.path);
+
+test('ゲームへのリンク（台帳の公開済みと同じ順。短歌 /tanka/ が先頭）', () => {
   const { byId, made } = run({});
-  assert.equal(byId.games.children.length, 2);
+  assert.equal(byId.games.children.length, expected.length);
   const a = made.filter((e) => e.tagName === 'A');
-  assert.deepEqual(a.map((e) => e.href), ['/tanka/', '/poker/']);
+  assert.deepEqual(a.map((e) => e.href), expected);
+  assert.equal(expected[0], '/tanka/');
+  assert.ok(expected.includes('/poker/') && expected.includes('/engiha/'));
 });
 
 test('短歌ゲームの名前とアイコンであいさつ', () => {
