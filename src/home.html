@@ -3,36 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="家族ゲーム">
-<title>家族ゲーム</title>
+<meta name="apple-mobile-web-app-title" content="かぞくゲーム">
+<title>かぞくゲーム</title>
 <style>
 :root {
-  --paper: #f4efe4; --card: #fffdf8; --ink: #2a2622; --sub: #6f675d; --line: #ddd3c2; --shu: #b9472f;
-  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
-  --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  --ink: #1d2340; --sub: #5b6385; --bg: #f7f9ff;
+  --round: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--gothic); -webkit-text-size-adjust: 100%; }
-main { max-width: 520px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); }
-h1 { font-family: var(--mincho); font-size: 26px; letter-spacing: .08em; margin: 8px 0 4px; }
-.hello { display: flex; align-items: center; gap: 10px; color: var(--sub); font-size: 15px; min-height: 44px; margin: 4px 0 14px; }
-.hello svg { width: 44px; height: 44px; flex: none; }
-.games { display: grid; gap: 12px; }
-a.game, div.game { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; min-height: 84px; }
-a.game:active { transform: scale(.98); background: #fbf6ec; }
-.game .em { font-size: 34px; width: 52px; height: 52px; line-height: 52px; text-align: center; border-radius: 14px; background: #f3ddd5; flex: none; }
-.game b { display: block; font-family: var(--mincho); font-size: 19px; }
-.game span.d { display: block; color: var(--sub); font-size: 13px; margin-top: 3px; }
-.game .go { margin-left: auto; color: var(--shu); font-size: 22px; }
-div.game.soon { opacity: .55; border-style: dashed; }
-footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 24px; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; color: var(--ink); font-family: var(--round); -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(255, 92, 122, .18) 5px, transparent 6px),
+    radial-gradient(circle at 42px 38px, rgba(64, 168, 255, .16) 4px, transparent 5px),
+    radial-gradient(circle at 70px 14px, rgba(255, 196, 0, .2) 5px, transparent 6px);
+  background-size: 84px 56px;
+  min-height: 100vh;
+}
+main { max-width: 640px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); }
+
+/* ロゴ */
+.logo { text-align: center; margin: 6px 0 2px; font-size: 40px; font-weight: 900; letter-spacing: 2px; line-height: 1.1; }
+.logo span { display: inline-block; color: #fff; text-shadow: 0 4px 0 rgba(0, 0, 0, .18); padding: 2px 6px; margin: 0 1px; border-radius: 14px; transform: rotate(-4deg); animation: hop 3.2s ease-in-out infinite; }
+.logo span:nth-child(odd) { transform: rotate(4deg); }
+.logo span:nth-child(1) { background: #ff5c7a; animation-delay: 0s; }
+.logo span:nth-child(2) { background: #ff9f1c; animation-delay: .15s; }
+.logo span:nth-child(3) { background: #ffc400; animation-delay: .3s; }
+.logo span:nth-child(4) { background: #2ec4b6; animation-delay: .45s; }
+.logo span:nth-child(5) { background: #40a8ff; animation-delay: .6s; }
+.logo span:nth-child(6) { background: #8a6cff; animation-delay: .75s; }
+.sub { text-align: center; font-size: 14px; color: var(--sub); font-weight: 700; margin: 8px 0 14px; letter-spacing: 1px; }
+@keyframes hop { 0%, 80%, 100% { translate: 0 0; } 88% { translate: 0 -8px; } }
+
+/* あいさつ */
+.hello { display: flex; align-items: center; gap: 12px; min-height: 64px; margin: 0 0 18px; }
+.hello .av { width: 60px; height: 60px; border-radius: 50%; background: #fff; border: 4px solid #ffc400; box-shadow: 0 4px 0 #e0a800; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden; }
+.hello .av svg { width: 46px; height: 46px; }
+.hello .bubble { position: relative; background: #fff; border-radius: 18px; padding: 12px 16px; font-size: 17px; font-weight: 800; box-shadow: 0 4px 0 #d9def0; flex: 1; }
+.hello .bubble::before { content: ''; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right-color: #fff; border-left: 0; }
+.hello .bubble.solo::before { display: none; }
+
+/* ゲームのカード */
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+a.game, div.game {
+  --c: #40a8ff; --d: #1f7fd1;
+  position: relative; display: flex; flex-direction: column; gap: 8px; padding: 16px 14px 14px; border-radius: 24px;
+  background: var(--c); color: #fff; text-decoration: none; min-height: 190px; overflow: hidden;
+  box-shadow: 0 7px 0 var(--d); transition: transform .12s, box-shadow .12s;
+}
+a.game::after { content: ''; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+a.game:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--d); }
+@media (hover: hover) { a.game:hover { transform: translateY(-3px); box-shadow: 0 10px 0 var(--d); } a.game:hover .em { transform: rotate(-8deg) scale(1.08); } }
+.game .em { font-size: 44px; width: 72px; height: 72px; line-height: 72px; text-align: center; border-radius: 22px; background: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .15); transition: transform .2s; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.game b { display: block; font-size: 19px; font-weight: 900; line-height: 1.25; text-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
+.game span.d { display: block; font-size: 12.5px; line-height: 1.45; opacity: .95; font-weight: 700; }
+.game .meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.game .ppl { font-size: 12px; font-weight: 900; background: rgba(255, 255, 255, .25); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.game .go { margin-left: auto; font-size: 14px; font-weight: 900; background: #fff; color: var(--d); border-radius: 999px; padding: 7px 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, .15); white-space: nowrap; }
+.game.wide { grid-column: 1 / -1; min-height: 150px; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; }
+.game.wide .txt { flex: 1; min-width: 150px; }
+.game.wide .meta { flex-basis: 100%; }
+.game.wide .em { margin-top: 10px; }
+.new { position: absolute; left: 12px; top: -2px; background: #fff; color: #ff3b5c; font-size: 13px; font-weight: 900; padding: 4px 12px 5px; border-radius: 0 0 12px 12px; box-shadow: 0 3px 0 rgba(0, 0, 0, .15); z-index: 1; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); } }
+div.game.soon { opacity: .6; filter: grayscale(.4); }
+@media (max-width: 360px) { .games { grid-template-columns: 1fr; } .logo { font-size: 32px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 26px; font-weight: 700; }
 </style>
 </head>
 <body>
 <main>
-  <h1>家族ゲーム</h1>
+  <div class="logo" aria-label="かぞくゲーム"><span>か</span><span>ぞ</span><span>く</span><span>ゲ</span><span>ー</span><span>ム</span></div>
+  <div class="sub">みんなでワイワイ あそぼう！</div>
   <div class="hello" id="hello"></div>
   <div class="games" id="games"></div>
   <footer id="ver"></footer>
@@ -41,35 +88,44 @@ footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 24p
 <script>
 (function () {
   'use strict';
-  const VERSION = 'home v1.0.0';
-  // ゲーム一覧（追加するときはここに1行足す。path は同じサイト内の場所）
-  // ゲームの一覧は台帳（../ゲーム仕様書/games.json の「公開済み」）から build.cjs が埋め込む
+  const VERSION = 'home v2.0.0';
+  // ゲームの一覧は台帳（../ゲーム仕様書/games.json の「公開済み」）から build.cjs が埋め込む。いちばん後ろが新しいゲーム
   const GAMES = /*__GAMES__*/;
   const ICONS = window.TU_ICONS || [];
+  // カードの色（地の色・下の影の色）。順番にくり返す
+  const COLORS = [['#ff5c7a', '#d93a58'], ['#40a8ff', '#1f7fd1'], ['#2ec4b6', '#1a9a8e'], ['#ff9f1c', '#d97f00'], ['#8a6cff', '#6847d9'], ['#5cc93b', '#3d9e22'], ['#ff6fb5', '#d94a90']];
   const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-  // あいさつ（短歌ゲームで決めた名前とアイコン。同じサイトなので共有される）
+  // あいさつ（ゲームで決めた名前とアイコン。同じサイトなので共有される）
   const name = ls('tu.name');
   const icon = ICONS.find((x) => x.id === ls('tu.icon'));
   const hello = document.getElementById('hello');
   if (name) {
-    if (icon) hello.insertAdjacentHTML('beforeend', icon.svg); // アイコンは自前の固定 SVG
-    hello.append(el('span', null, name + ' さん、どれで遊ぶ？'));
+    if (icon) { const av = el('div', 'av'); av.insertAdjacentHTML('beforeend', icon.svg); hello.append(av); } // アイコンは自前の固定 SVG
+    hello.append(el('div', 'bubble' + (icon ? '' : ' solo'), name + ' さん、きょうはどれで遊ぶ？'));
   } else {
-    hello.append(el('span', null, 'あそぶゲームを選んでください'));
+    hello.append(el('div', 'bubble solo', 'あそぶゲームを選んでください'));
   }
 
   const list = document.getElementById('games');
-  for (const g of GAMES) {
-    const card = el(g.path ? 'a' : 'div', 'game' + (g.path ? '' : ' soon'));
+  GAMES.forEach((g, i) => {
+    const newest = i === GAMES.length - 1 && GAMES.length > 1;
+    const card = el(g.path ? 'a' : 'div', 'game' + (g.path ? '' : ' soon') + (newest ? ' wide' : ''));
     if (g.path) card.href = g.path;
-    const txt = el('div');
-    txt.append(el('b', null, g.name), el('span', 'd', g.desc));
-    card.append(el('div', 'em', g.emoji), txt);
-    if (g.path) card.append(el('div', 'go', '›'));
+    const [c, d] = COLORS[i % COLORS.length];
+    if (card.style && card.style.setProperty) { card.style.setProperty('--c', c); card.style.setProperty('--d', d); }
+    if (newest) card.append(el('div', 'new', 'NEW!'));
+    const txt = el('div', 'txt');
+    // 説明の末尾の「（3〜10人）」は人数の札にする
+    const m = /（([^（）]*人)）\s*$/.exec(g.desc || '');
+    txt.append(el('b', null, g.name), el('span', 'd', m ? g.desc.slice(0, m.index) : g.desc));
+    const meta = el('div', 'meta');
+    if (m) meta.append(el('span', 'ppl', '👥 ' + m[1]));
+    if (g.path) meta.append(el('span', 'go', 'あそぶ ▶'));
+    card.append(el('div', 'em', g.emoji), txt, meta);
     list.append(card);
-  }
+  });
   document.getElementById('ver').textContent = VERSION;
 })();
 </script>

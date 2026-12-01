@@ -45,7 +45,8 @@ test('ゲームへのリンク（台帳の公開済みと同じ順。短歌 /tan
 test('短歌ゲームの名前とアイコンであいさつ', () => {
   const { byId, text } = run({ 'tu.name': 'はは', 'tu.icon': 'camel' });
   assert.match(text(byId.hello), /はは さん/);
-  assert.match(byId.hello.html, /^<svg/);
+  const av = byId.hello.children.find((c) => c.className === 'av');
+  assert.ok(av && /^<svg/.test(av.html), 'アイコンは丸の中に');
   const none = run({});
   assert.match(none.text(none.byId.hello), /選んでください/);
   assert.equal(none.byId.hello.html, '');
