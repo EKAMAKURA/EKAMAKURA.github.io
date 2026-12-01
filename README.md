@@ -1,4 +1,4 @@
-# 家族ゲーム home
+# カマゲー！（家族ゲームのホーム）
 
 https://ekamakura.github.io/ に置く入口ページ。各ゲームはそれぞれのリポジトリから `/ゲーム名/` で公開する（例：短歌 = EKAMAKURA/tanka → `/tanka/`）。
 
