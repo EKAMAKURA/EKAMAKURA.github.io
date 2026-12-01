@@ -51,3 +51,12 @@ test('短歌ゲームの名前とアイコンであいさつ', () => {
   assert.match(none.text(none.byId.hello), /選んでください/);
   assert.equal(none.byId.hello.html, '');
 });
+
+test('どのカードにも人数の札（名前の下）があり、null の文字が出ない', () => {
+  const { byId, text } = run({});
+  for (const card of byId.games.children) {
+    const t = text(card);
+    assert.match(t, /👥 \d+〜\d+人/, t);
+    assert.ok(!/null|undefined/.test(t), t);
+  }
+});
