@@ -60,3 +60,13 @@ test('どのカードにも人数の札（名前の下）があり、null の文
     assert.ok(!/null|undefined/.test(t), t);
   }
 });
+
+test('カードの並びに空きが出ない（最新は幅いっぱい。2列の残りが奇数なら1つ前も幅いっぱい）', () => {
+  const { byId } = run({});
+  const cards = byId.games.children;
+  const wide = cards.map((c) => c.className.split(' ').includes('wide'));
+  assert.ok(wide[wide.length - 1], '最新は幅いっぱい');
+  const narrow = wide.filter((w) => !w).length;
+  assert.equal(narrow % 2, 0, '2列の枚数が偶数: ' + narrow);
+  assert.equal(wide.filter(Boolean).length, cards.length % 2 === 0 ? 2 : 1);
+});

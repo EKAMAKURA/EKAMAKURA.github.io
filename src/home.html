@@ -113,7 +113,9 @@ footer { color: var(--sub); font-size: 12px; text-align: center; margin-top: 26p
   const list = document.getElementById('games');
   GAMES.forEach((g, i) => {
     const newest = i === GAMES.length - 1 && GAMES.length > 1;
-    const card = el(g.path ? 'a' : 'div', 'game' + (g.path ? '' : ' soon') + (newest ? ' wide' : ''));
+    // 2列に並べる残りが奇数なら、最新の1つ前も幅いっぱいにして最後の段の空きをなくす
+    const fill = i === GAMES.length - 2 && GAMES.length > 2 && (GAMES.length - 1) % 2 === 1;
+    const card = el(g.path ? 'a' : 'div', 'game' + (g.path ? '' : ' soon') + (newest || fill ? ' wide' : ''));
     if (g.path) card.href = g.path;
     const [c, d] = COLORS[i % COLORS.length];
     if (card.style && card.style.setProperty) { card.style.setProperty('--c', c); card.style.setProperty('--d', d); }
